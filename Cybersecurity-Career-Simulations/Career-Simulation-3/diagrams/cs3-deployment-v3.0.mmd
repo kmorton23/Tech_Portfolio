@@ -1,0 +1,23 @@
+flowchart TD
+    A([Start deployment]) --> B[01–03: Verify project, host and VirtualBox]
+    B --> C{04: Allowlisted lab VMs running?}
+    C -->|Yes| D[05: Request ACPI shutdown in order]
+    D --> E{All allowlisted running VMs powered off?}
+    E -->|No / timeout| X[Stop safely; write diagnostic report]
+    C -->|No| F[06: Check conflicts and validate or create NAT network]
+    E -->|Yes| F
+    F --> G[07: Import or validate existing CTF appliances]
+    G --> H[08: Configure and verify VM adapters]
+    H --> I[09: Create or verify baseline snapshots]
+    I --> J[10: Export configuration evidence]
+    J --> K{11: Automatic startup enabled?}
+    K -->|No| M([Deployment complete])
+    K -->|Yes| L[Check available RAM, start VMs, verify running state]
+    L --> M
+    B -. error .-> X
+    F -. error .-> X
+    G -. error .-> X
+    H -. error .-> X
+    I -. error .-> X
+    J -. error .-> X
+    L -. error .-> X

@@ -1,0 +1,20 @@
+digraph deployment {
+ graph [bgcolor="#0d1722", pad="0.25", nodesep="0.30", ranksep="0.38", fontname="DejaVu Sans", label="CS3  |  Automated deployment v3.0\nIntended logic · runtime verification pending", labelloc=t, fontcolor="#e5f1f5", fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#123a48", color="#39c7c4", fontcolor="#e9f7f7", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.10"];
+ edge [color="#81a6b7", fontcolor="#c3d7df", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+ A [label="START", shape=oval]; B [label="01–03  Verify project files, host\nand VirtualBox"];
+ C [label="04  Allowlisted\nlab guests running?", shape=diamond, fillcolor="#25354b", color="#9ab0c6"];
+ D [label="05  Request graceful ACPI shutdown\nPoll each guest; enforce timeout"];
+ E [label="All expected\nguests powered off?", shape=diamond, fillcolor="#25354b", color="#9ab0c6"];
+ F [label="06  Check conflicts; validate\nor create NAT network"];
+ G [label="07  Import or verify existing appliances"];
+ H [label="08  Configure and verify adapters"];
+ I [label="09  Create or verify baseline snapshots"];
+ J [label="10  Export configuration evidence"];
+ K [label="11  Auto-start\nenabled?", shape=diamond, fillcolor="#25354b", color="#9ab0c6"];
+ L [label="Check RAM; start guests;\nverify running state"];
+ M [label="DEPLOYMENT COMPLETE", shape=oval, fillcolor="#125347", color="#4ade80"];
+ X [label="STOP SAFELY\nReport step, command, native exit code,\nerror and last completed checkpoint\nNo forced power-off or deletion", fillcolor="#57252f", color="#fb8185"];
+ A->B->C; C->D [label="Yes"]; D->E; C->F [label="No"]; E->F [label="Yes"]; E->X [label="No / timeout", color="#fb8185"]; F->G->H->I->J->K; K->L [label="Yes"]; K->M [label="No"]; L->M;
+ B->X [style=dashed, color="#fb8185", constraint=false]; F->X [style=dashed,color="#fb8185",constraint=false]; G->X [style=dashed,color="#fb8185",constraint=false]; H->X [style=dashed,color="#fb8185",constraint=false]; I->X [style=dashed,color="#fb8185",constraint=false]; J->X [style=dashed,color="#fb8185",constraint=false]; L->X [style=dashed,color="#fb8185",constraint=false];
+}

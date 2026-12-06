@@ -1,0 +1,13 @@
+digraph network {
+ graph [bgcolor="#0d1722", pad="0.25", nodesep="0.4", ranksep="0.45", fontname="DejaVu Sans", label="CS3  |  Intended lab network", labelloc=t, fontcolor="#e5f1f5", fontsize=18];
+ node [shape=box, style="rounded,filled", color="#39c7c4", fillcolor="#123a48", fontcolor="#e9f7f7", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.12"];
+ edge [color="#65c4c8", arrowhead=none, penwidth=1.5];
+ subgraph cluster_host { label="Windows 11 host · VirtualBox"; fontcolor="#c1d6e0"; color="#668395"; style=rounded;
+   NAT [label="Quickstart NAT Network\n10.0.2.0/24 · DHCP enabled"];
+   Kali [label="Kali CTF\nTesting guest\nIP: pending", fillcolor="#183c57",color="#77b9ff"];
+   Win [label="Windows CTF\nAuthorized target guest\nIP: pending", fillcolor="#452f3d",color="#f69caa"];
+   NAT->Kali; NAT->Win; {rank=same;Kali;Win;}
+ }
+ note [shape=note, fillcolor="#24364a",color="#8aa1bd", label="Intended configuration only.\nNAT can permit outbound access;\nnot an air-gapped lab.", fontsize=10];
+ Win->note [style=dashed, color="#8093a6"];
+}
