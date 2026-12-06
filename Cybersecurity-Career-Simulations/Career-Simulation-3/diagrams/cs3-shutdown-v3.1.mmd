@@ -1,0 +1,10 @@
+flowchart TD
+ A[Check guest state] --> B{Running?}
+ B -->|Already off| Z[Continue deployment]
+ B -->|Yes| C[Request ACPI shutdown]
+ C --> D{Poweroff within 180 seconds?}
+ D -->|Yes| Z
+ D -->|No| E[Log timeout and request guest OS shutdown]
+ E --> F{Poweroff within 300 second recovery?}
+ F -->|Yes| Z
+ F -->|No or unexpected state| X[Stop and report; no forced poweroff]
