@@ -1,0 +1,13 @@
+﻿flowchart TD
+    A[Verify NAT network] --> B[Validate VM identity]
+    B --> C[Normalize configuration path]
+    C --> D{Approved storage and valid configuration?}
+    D -->|No| X[Stop and log error]
+    D -->|Yes| E[Verify adapters and power state]
+    E --> F[List snapshots]
+    F --> G{Baseline exists?}
+    G -->|No| H[Create baseline]
+    G -->|Yes| I[Verify baseline]
+    H --> I
+    I --> J[Export configuration evidence]
+    J --> K[Recovery complete]
