@@ -13,3 +13,15 @@ For public-safe code/diagram review, use a project-only export or a sanitized re
 Only [the stable raw URL](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js) is used for updates. GitHub Actions checks script syntax with Node, requires the same userscript name, namespace and update URLs, and publishes the exact archived bytes to `Doom-Watchlist/dist/`. The working source is `Doom-Watchlist/doom-watchlist.user.js`, not `dist/`. Change `VERSION` and `@version` in the same commit. Review any permissions or provider-domain changes before merging. Neither VM code nor userscript code is executed in a release job.
 
 If an update is bad, restore the known-good behavior in the working source, bump to a **higher** patch version in both places, and publish again. Don't edit existing release snapshots or try to push a lower version to stable. Saved links and watch marks are browser-local and never sent to GitHub.
+
+### Optional: preload an approved link snapshot
+
+Keep exported packs outside the repository. The [release helper](../scripts/prepare-doom-link-release.mjs) validates a Doom Watchlist link pack and previews the count without writing files. With Node.js installed, run from the repository root (replace the path and version for your release):
+
+```sh
+node scripts/prepare-doom-link-release.mjs /path/to/doom-watchlist-links.json --version 1.5.3
+```
+
+Inspect the pack and confirm its URLs are meant for the public release. Then run the same command with `--apply --approve-public-links` to prepare the source and `VERSION`. It strips URL queries and fragments and does not copy watch progress. Existing user-saved links take priority over the bundled defaults. Titles without a link need no placeholder; they can be added later.
+
+Review the diff, update the changelog, and commit the source and `VERSION` together. Don't commit the raw export. GitHub Actions publishes the validated stable build after the push; then choose **Check for userscript updates** in Tampermonkey. The helper never pushes or uploads anything itself.
