@@ -1,6 +1,8 @@
 # Tech_Portfolio
 This is a collection of credentials and projects
 
+**Doom Watchlist:** [Install the userscript](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js) · [First-time setup](Doom-Watchlist/README.md#first-time-setup-in-chrome)
+
 ## Projects
 
 ### Fake tech Security
@@ -16,6 +18,6 @@ This entry documents the project. The website source code is maintained separate
 
 ### Media projects
 
-- [Doom Watchlist](Doom-Watchlist/README.md): 34-title viewing order and queue diagram.
+- [Doom Watchlist](Doom-Watchlist/README.md): 34-title viewing order and queue diagram. [Install or update](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js).
 - [Morton Movie Matrix (Plex)](Morton-Movie-Matrix-Plex/README.md): private media-server lab and VirtualBox deployment kit. [Architecture](Morton-Movie-Matrix-Plex/architecture.md)
 - [Versioning for both projects](docs/media-versioning.md)
