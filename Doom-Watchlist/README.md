@@ -1,8 +1,23 @@
 # Doom Watchlist
 
-Portfolio documentation for a Tampermonkey browser-side watch queue covering 34 numbered movies and TV entries in the run-up to *Avengers: Doomsday*.
+## [Install or update Doom Watchlist](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js)
 
-**[Install or update from GitHub](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js).** Version 1.5.1 was the first GitHub-backed release. The v1.5.0 source is preserved in [the archive](releases/v1.5.0/).
+Opens the stable `.user.js` download in Tampermonkey. No ZIP, Git clone, or copy and paste needed. This is a browser-side watch queue for the 34-title Doom viewing order.
+
+### First-time setup in Chrome
+
+1. Install [Tampermonkey from the official site](https://www.tampermonkey.net/).
+2. On current Chrome, open `chrome://extensions` → **Tampermonkey → Details** and turn on **Allow User Scripts**. [Tampermonkey’s browser-specific setup guide](https://www.tampermonkey.net/faq.php?q=Q209) covers other versions and browsers.
+3. Click **Install or update Doom Watchlist** above. Review the Tampermonkey prompt and choose **Install**. If you already have the script, choose **Update** rather than installing a second copy; keep the original entry so your saved links and watched marks stay in place.
+4. Open or refresh a supported site to see the **Doom List** panel. If it’s missing, check that both the script and **Allow User Scripts** are enabled. You can also use **Open Doom List** in Tampermonkey’s menu.
+
+### Pop-ups and ad blocking
+
+An ad blocker is separate from the script. The maintainer recommends [Adblock Plus for Chrome](https://adblockplus.org/adblock-plus-chrome) if you’re dealing with intrusive ads or pop-ups. [Standard ad blocking is free](https://help.adblockplus.org/adblock-plus-help-center/do-i-have-to-pay-for-adblock-plus). Donations aren't required, and Premium is an optional upgrade, not a requirement for Doom Watchlist. The script does not install, configure, or require an ad blocker.
+
+### Download versus source code
+
+The install link saves you from browsing the source or pasting it by hand. Tampermonkey still receives the JavaScript because it runs in the browser, so anyone who installs it can inspect it. Minifying it would make it harder to read, not private. This project keeps the installable code readable.
 
 - The picker tracks which titles have a saved link: green for linked, red for missing.
 - The queue keeps its 34-entry ordering across changes, with progress stored locally by title.
