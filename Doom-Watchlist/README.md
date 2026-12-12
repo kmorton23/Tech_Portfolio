@@ -2,7 +2,7 @@
 
 ## [Install or update Doom Watchlist](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js)
 
-Opens the stable `.user.js` download in Tampermonkey. No ZIP, Git clone, or copy and paste needed. This is a browser-side watch queue for the 34-title Doom viewing order.
+**Current release: [v1.5.3](releases/v1.5.3/).** Opens the stable `.user.js` download in Tampermonkey. No ZIP, Git clone, or copy and paste needed. This is a browser-side watch queue for the 34-title Doom viewing order.
 
 ### First-time setup in Chrome
 

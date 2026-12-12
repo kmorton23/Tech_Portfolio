@@ -1,6 +1,12 @@
 # Doom Watchlist changelog
 
-**Current published version: 1.5.2.** Versions 1.0.0–1.4.0 are a retrospective from the original script headers and development notes, not backdated GitHub releases. GitHub source snapshots are linked where available.
+**Current published version: 1.5.3.** Versions 1.0.0–1.4.0 are a retrospective from the original script headers and development notes, not backdated GitHub releases. GitHub source snapshots are linked where available.
+
+## 1.5.3 · 2026-12-12 · Version alignment
+
+- Bumped the installed userscript and GitHub release together so Tampermonkey can detect an update from 1.5.2.
+- Keeps link-pack import/export, saved links, watch progress, and update URLs unchanged. No new browser link snapshot is bundled.
+- [Archived source and checksum](releases/v1.5.3/)
 
 ## 1.5.2 · 2026-12-12 · Portable link packs
 

@@ -19,7 +19,7 @@ If an update is bad, restore the known-good behavior in the working source, bump
 Keep exported packs outside the repository. The [release helper](../scripts/prepare-doom-link-release.mjs) validates a Doom Watchlist link pack and previews the count without writing files. With Node.js installed, run from the repository root (replace the path and version for your release):
 
 ```sh
-node scripts/prepare-doom-link-release.mjs /path/to/doom-watchlist-links.json --version 1.5.3
+node scripts/prepare-doom-link-release.mjs /path/to/doom-watchlist-links.json --version 1.5.4
 ```
 
 Inspect the pack and confirm its URLs are meant for the public release. Then run the same command with `--apply --approve-public-links` to prepare the source and `VERSION`. It strips URL queries and fragments and does not copy watch progress. Existing user-saved links take priority over the bundled defaults. Titles without a link need no placeholder; they can be added later.
