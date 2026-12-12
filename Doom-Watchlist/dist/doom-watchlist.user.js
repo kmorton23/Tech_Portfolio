@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kyle's Doom Watchlist
 // @namespace    kyle-doom-watchlist
-// @version      1.5.1
+// @version      1.5.2
 // @description  34-entry Doom watchlist with movies and TV
 // @match        https://yesmovies.ag/*
 // @match        https://ww2.yesmovies.ag/*
@@ -203,6 +203,105 @@
     const u = movieURL(e.url);
     return !!u && location.pathname.replace(/\/$/,'') === u.pathname.replace(/\/$/,'');
   };
+  const packId = 'doom-watchlist-links';
+  const maxPackBytes = 128 * 1024;
+  const linkFields = ['url','hydraUrl','primeUrl'];
+  const providerField = {yes:'url',hydra:'hydraUrl',prime:'primeUrl'};
+  const plainRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  function packLink(raw,i) {
+    if (typeof raw !== 'string' || raw.length > 768 || !/^https:\/\//i.test(raw)) return null;
+    try {
+      const u = new URL(raw);
+      if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+      u.search = '';
+      u.hash = '';
+      if (!/^\/[A-Za-z0-9._~%\/-]+$/.test(u.pathname)) return null;
+      const href = u.href;
+      if (isSeries(i)) {
+        const link = tvLink(href,i);
+        return link ? {field:providerField[link.provider],href:link.href} : null;
+      }
+      const yes = movieURL(href), hydra = hydraURL(href), prime = primeURL(href);
+      return yes ? {field:'url',href:yes.href} :
+        hydra ? {field:'hydraUrl',href:hydra.href} :
+        prime ? {field:'primeUrl',href:prime.href} : null;
+    } catch { return null; }
+  }
+  function linksFor(e,i) {
+    const links = {};
+    // Prefer a provider's dedicated saved field over legacy links stored in url.
+    for (const field of ['hydraUrl','primeUrl','url']) {
+      const link = packLink(e?.[field],i);
+      if (link && !links[link.field]) links[link.field] = link.href;
+    }
+    return links;
+  }
+  function makeLinkPack() {
+    const all = state();
+    const titles = {};
+    movies.forEach(([id],i) => {
+      const links = linksFor(all[id],i);
+      if (Object.keys(links).length) titles[id] = links;
+    });
+    return {format:packId,version:1,titles};
+  }
+  function importLinkPack(json) {
+    if (new TextEncoder().encode(json).length > maxPackBytes) throw Error('Link pack is too large.');
+    let bundle;
+    try { bundle = JSON.parse(json); } catch { throw Error('This file is not valid JSON.'); }
+    if (!plainRecord(bundle) || bundle.format !== packId || bundle.version !== 1 || !plainRecord(bundle.titles)) {
+      throw Error('This is not a supported Doom Watchlist link pack.');
+    }
+    const incoming = Object.entries(bundle.titles);
+    if (incoming.length > movies.length) throw Error('Too many titles in the link pack.');
+    const checked = [];
+    for (const [id,links] of incoming) {
+      const i = /^\d{1,2}$/.test(id) ? indexForId(Number(id)) : -1;
+      if (i < 0 || String(movies[i][0]) !== id || !plainRecord(links)) throw Error('Invalid title in the link pack.');
+      for (const [field,raw] of Object.entries(links)) {
+        const link = packLink(raw,i);
+        if (!linkFields.includes(field) || !link || link.field !== field) throw Error('Invalid link for title #'+id+'. No changes made.');
+        checked.push({id,i,field,href:link.href});
+      }
+    }
+    const effective = state();
+    const saved = {...(GM_getValue(key,{}) || {})};
+    let added = 0, kept = 0;
+    for (const {id,i,field,href} of checked) {
+      if (linksFor(effective[id],i)[field]) { kept++; continue; }
+      const current = {...saved[id]};
+      if (field === 'url') {
+        const legacy = packLink(current.url,i);
+        if (legacy && legacy.field !== 'url' && !current[legacy.field]) {
+          current[legacy.field] = current.url;
+        }
+      }
+      saved[id] = {...current,[field]:href};
+      added++;
+    }
+    if (added) {
+      GM_setValue(key,saved);
+      refreshLinkColors();
+    }
+    return {added,kept};
+  }
+  function downloadLinkPack() {
+    try {
+      const pack = makeLinkPack();
+      const file = new Blob([JSON.stringify(pack,null,2)+'\n'],{type:'application/json'});
+      const href = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = 'doom-watchlist-links.json';
+      ui.append(link);
+      try { link.click(); } finally {
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(href),1000);
+      }
+      say('Exported links for '+Object.keys(pack.titles).length+' titles. Nothing was uploaded.');
+    } catch { say('Could not export links on this page. Check your browser download settings.'); }
+  }
+
   function primeSearch(title, year) {
     const url = new URL('https://www.primevideo.com/search');
     url.searchParams.set('phrase', title+(year ? ' '+year : ''));
@@ -574,6 +673,32 @@
     save(movies[i][0], prime ? {primeUrl:prime.href} : free ? {hydraUrl:free.href} : {url:yes.href});
     say('Saved #'+movies[i][0]+'. Choose Start / Resume to play it.');
   });
+  const packBox = add('details',panel);
+  packBox.className = 'watch-picker';
+  add('summary',packBox,'Share links');
+  add('p',packBox,'Link packs include title links only. Existing links and watch progress stay as they are.');
+  const exportButton = add('button',packBox,'Export link pack');
+  exportButton.type = 'button';
+  exportButton.addEventListener('click',downloadLinkPack);
+  const importButton = add('button',packBox,'Import link pack');
+  importButton.type = 'button';
+  const filePicker = add('input',packBox);
+  filePicker.type = 'file';
+  filePicker.accept = '.json,application/json';
+  filePicker.hidden = true;
+  filePicker.setAttribute('aria-label','Choose a Doom Watchlist link pack');
+  importButton.addEventListener('click',() => filePicker.click());
+  filePicker.addEventListener('change',async () => {
+    const file = filePicker.files?.[0];
+    filePicker.value = '';
+    if (!file) return;
+    try {
+      if (file.size > maxPackBytes) throw Error('Link pack is too large.');
+      const {added,kept} = importLinkPack(await file.text());
+      say('Imported '+added+' link(s). Kept '+kept+' existing link(s). Watch progress unchanged.');
+    } catch (e) { say('Import stopped: '+(e?.message || 'Could not read the file.')); }
+  });
+
   btn('Finished → Next', () => {
     const i = slot();
     if (i < 0 || (!isSeries(i) && !onMovie(i))) return say('Start the queued title first.');
