@@ -21,7 +21,12 @@ flowchart LR
   F --> G["Confirm Update on the existing script"]
 ```
 
-Use the **stable** link above in Tampermonkey, not a version archive or GitHub's code-view page. For an existing installation, accept **Update**, not a separate copy, and leave the existing script installed so its local data stays in place. Keep **Check for updates** enabled. If you want to approve each update yourself, turn off Tampermonkey's global **Automatic installation** setting if enabled. After the one-time switch, edit the versioned source on GitHub, not the installed copy. See the [versioning runbook](../docs/media-versioning.md) for troubleshooting and rollback.
+**First update verified (December 12, 2026):** GitHub [published the v1.5.1 build](https://github.com/kmorton23/Tech_Portfolio/commit/adaa3e8aca8a71895e4349e8323319b7b51ada9f), and the maintainer confirmed that Tampermonkey updated successfully from v1.5.0 to v1.5.1. The [v1.5.1 archive](releases/v1.5.1/) includes the released script and its SHA-256 checksum.
+
+1. **Develop:** Edit [the working userscript](doom-watchlist.user.js), not `dist/` or the copy in Tampermonkey. Bump both [`VERSION`](VERSION) and `@version` in the same commit.
+2. **Publish:** Push or merge to `master`. [GitHub Actions](../.github/workflows/archive-media-versions.yml) checks syntax and update metadata, preserves the release under `releases/vX.Y.Z/`, and commits the stable `.user.js` to `dist/`. Wait for the publish commit before checking in Tampermonkey.
+3. **Update:** Keep **Check for updates** enabled. If an older install needs an **Update URL**, use the stable raw script link at the top of this page. Save, then select **Check for userscript updates** and accept **Update** on the existing entry. Don't uninstall it or install a duplicate. With Tampermonkey's **Automatic installation** off, you can approve updates individually.
+4. **Recover:** If a release breaks something, restore the last good code in the working source and publish it as a **higher** patch version. Tampermonkey won't treat a lower version as a new update. See the [versioning runbook](../docs/media-versioning.md) for details.
 
 Tampermonkey **Script Tags** organize scripts in your own dashboard. For example, `Media` or `Watchlist` can group this script. They do not link it to social accounts or create Git tags.
 
