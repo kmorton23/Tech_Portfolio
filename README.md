@@ -13,3 +13,9 @@ An evolving cybersecurity service storefront and interactive package builder sup
 - **Website:** [Fake tech Security](https://morton-security-services.vigilantshore16.chatgpt.site) — currently restricted to the owner's account; public visitors cannot access the demo.
 
 This entry documents the project. The website source code is maintained separately from this portfolio repository.
+
+### Media projects
+
+- [Doom Watchlist](Doom-Watchlist/README.md): 34-title viewing order and queue diagram.
+- [Morton Movie Matrix (Plex)](Morton-Movie-Matrix-Plex/README.md): private media-server lab and VirtualBox deployment kit. [Architecture](Morton-Movie-Matrix-Plex/architecture.md)
+- [Versioning for both projects](docs/media-versioning.md)

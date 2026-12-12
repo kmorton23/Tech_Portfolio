@@ -1,0 +1,36 @@
+name: Archive media project versions
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'Doom-Watchlist/VERSION'
+      - 'Morton-Movie-Matrix-Plex/VERSION'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: media-version-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: master
+      - name: Archive allowlisted files without overwriting previous releases
+        run: python3 scripts/archive-media-versions.py --stage
+      - name: Commit and push snapshots
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(media): archive versioned project sources'
+          git push origin HEAD:refs/heads/master

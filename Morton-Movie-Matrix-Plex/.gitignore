@@ -1,0 +1,9 @@
+.env
+appdata/
+transcode/
+*.ova
+*.vdi
+*.vmdk
+*.vbox*
+private-evidence/
+*.log
