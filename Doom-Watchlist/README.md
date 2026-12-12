@@ -2,12 +2,28 @@
 
 Portfolio documentation for a Tampermonkey browser-side watch queue covering 34 numbered movies and TV entries in the run-up to *Avengers: Doomsday*.
 
-**Latest user-delivered build:** v1.5.0. This documentation is not the installation source. The exact v1.5.0 userscript is pending import from the installed copy.
+**[Install or update from GitHub](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js).** Version 1.5.1 is the first GitHub-backed release. The v1.5.0 source is preserved in [the archive](releases/v1.5.0/).
 
 - The picker tracks which titles have a saved link: green for linked, red for missing.
 - The queue keeps its 34-entry ordering across changes, with progress stored locally by title.
 - For TV seasons, completion is manual after the entire season. An episode ending does not mark the season complete.
 - The documentation does not include private saved links, credentials, media files, or streams. Only use services and media you are authorized to access.
+
+## GitHub update lifecycle
+
+```mermaid
+flowchart LR
+  A["Edit source on GitHub"] --> B["Bump VERSION and @version"]
+  B --> C["Commit or merge to master"]
+  C --> D["Actions: validate syntax and metadata"]
+  D --> E["Archive version and publish stable .user.js"]
+  E --> F["Tampermonkey checks @version"]
+  F --> G["Confirm Update on the existing script"]
+```
+
+Use the **stable** link above in Tampermonkey, not a version archive or GitHub's code-view page. For an existing installation, accept **Update**, not a separate copy, and leave the existing script installed so its local data stays in place. Keep **Check for updates** enabled. If you want to approve each update yourself, turn off Tampermonkey's global **Automatic installation** setting if enabled. After the one-time switch, edit the versioned source on GitHub, not the installed copy. See the [versioning runbook](../docs/media-versioning.md) for troubleshooting and rollback.
+
+Tampermonkey **Script Tags** organize scripts in your own dashboard. For example, `Media` or `Watchlist` can group this script. They do not link it to social accounts or create Git tags.
 
 ## Queue visualization
 

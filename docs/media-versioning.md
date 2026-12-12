@@ -7,3 +7,9 @@ Snapshots are immutable by automation: a repeated version with different bytes i
 **Local fallback** from the repository root: `python3 scripts/archive-media-versions.py --stage`, review what was staged, then commit and push normally. Do not stage credentials, .env files, snapshots of VMs, private links, Plex databases, or media.
 
 For public-safe code/diagram review, use a project-only export or a sanitized repository with GitDiagram or Gitingest. Never send the full repository, lab evidence, or private source to a third-party tool without reviewing the scope.
+
+## Tampermonkey release channel
+
+Only [the stable raw URL](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js) is used for updates. GitHub Actions checks script syntax with Node, requires the same userscript name, namespace and update URLs, and publishes the exact archived bytes to `Doom-Watchlist/dist/`. The working source is `Doom-Watchlist/doom-watchlist.user.js`, not `dist/`. Change `VERSION` and `@version` in the same commit. Review any permissions or provider-domain changes before merging. Neither VM code nor userscript code is executed in a release job.
+
+If an update is bad, restore the known-good behavior in the working source, bump to a **higher** patch version in both places, and publish again. Don't edit existing release snapshots or try to push a lower version to stable. Saved links and watch marks are browser-local and never sent to GitHub.

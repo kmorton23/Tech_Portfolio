@@ -59,12 +59,58 @@ def snapshot(root, name):
     print(f"{name} v{version}: archived")
     return dest.relative_to(root).as_posix()
 
+
+def publish_userscript(root):
+    project = root / "Doom-Watchlist"
+    version_file = project / "VERSION"
+    if not version_file.exists():
+        return None
+    version = version_file.read_text(encoding="utf-8").strip()
+    source = project / "releases" / f"v{version}" / "doom-watchlist.user.js"
+    data = source.read_bytes()
+    header, sep, _ = data.decode("utf-8-sig").partition("// ==/UserScript==")
+    if not sep or not header.startswith("// ==UserScript=="):
+        raise ValueError("Doom-Watchlist: missing userscript metadata header")
+    metadata = {}
+    for key, value in re.findall(r"(?m)^//[ \t]*@([A-Za-z]+)[ \t]+(.+)$", header):
+        metadata.setdefault(key, []).append(value.strip())
+    stable_url = "https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js"
+    for key, value in {
+        "name": "Kyle's Doom Watchlist",
+        "namespace": "kyle-doom-watchlist",
+        "version": version,
+        "updateURL": stable_url,
+        "downloadURL": stable_url,
+    }.items():
+        if metadata.get(key) != [value]:
+            raise ValueError(f"Doom-Watchlist: unexpected @{key}")
+    subprocess.run(["node", "--check", str(source)], check=True)
+    destination = project / "dist" / "doom-watchlist.user.js"
+    if destination.is_symlink() or destination.parent.is_symlink():
+        raise ValueError("Doom-Watchlist: unsafe publishing path")
+    if destination.exists():
+        previous = destination.read_bytes()
+        if previous == data:
+            print("Doom-Watchlist stable: unchanged")
+            return None
+        previous_header = previous.decode("utf-8-sig").partition("// ==/UserScript==")[0]
+        match = re.search(r"(?m)^//[ \t]*@version[ \t]+(\d+\.\d+\.\d+)[ \t]*$", previous_header)
+        if not match or tuple(map(int, version.split("."))) <= tuple(map(int, match[1].split("."))):
+            raise ValueError("Doom-Watchlist: stable publication requires a newer version")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(data)
+    print(f"Doom-Watchlist v{version}: published to stable")
+    return destination.relative_to(root).as_posix()
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stage", action="store_true", help="git add only newly generated snapshots")
+    parser.add_argument("--stage", action="store_true", help="stage new release snapshots and the stable build")
     options = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     paths = [path for name in PROJECTS if (path := snapshot(root, name))]
+    if (published := publish_userscript(root)):
+        paths.append(published)
     if options.stage and paths:
         subprocess.run(["git", "add", "--", *paths], cwd=root, check=True)
 
