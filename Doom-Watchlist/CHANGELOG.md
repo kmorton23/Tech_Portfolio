@@ -1,6 +1,13 @@
 # Doom Watchlist changelog
 
-**Current published version: 1.5.1.** Versions 1.0.0–1.4.0 are a retrospective from the original script headers and development notes, not backdated GitHub releases. GitHub source snapshots are linked where available.
+**Current published version: 1.5.2.** Versions 1.0.0–1.4.0 are a retrospective from the original script headers and development notes, not backdated GitHub releases. GitHub source snapshots are linked where available.
+
+## 1.5.2 · 2026-12-12 · Portable link packs
+
+- Added **Share links** with export and import for movie and season links. Nothing is uploaded by the script.
+- Import validates the pack, adds only missing provider links, and keeps existing watch progress separate.
+- Exports omit account state and URL queries/fragments. Ad-blocker behavior is unchanged.
+- [Sharing instructions](README.md#share-or-move-saved-links) · [Archived source and checksum](releases/v1.5.2/)
 
 ## 1.5.1 · 2026-12-12 · GitHub-backed updates
 
