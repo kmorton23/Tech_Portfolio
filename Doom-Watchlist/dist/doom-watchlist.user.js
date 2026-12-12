@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kyle's Doom Watchlist
 // @namespace    kyle-doom-watchlist
-// @version      1.5.2
+// @version      1.5.3
 // @description  34-entry Doom watchlist with movies and TV
 // @match        https://yesmovies.ag/*
 // @match        https://ww2.yesmovies.ag/*
