@@ -9,6 +9,8 @@ Portfolio documentation for a Tampermonkey browser-side watch queue covering 34 
 - For TV seasons, completion is manual after the entire season. An episode ending does not mark the season complete.
 - The documentation does not include private saved links, credentials, media files, or streams. Only use services and media you are authorized to access.
 
+See the [changelog](CHANGELOG.md) for the code and feature history from the first local build to the current release.
+
 ## GitHub update lifecycle
 
 ```mermaid
