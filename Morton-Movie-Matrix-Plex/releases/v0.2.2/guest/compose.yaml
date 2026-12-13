@@ -1,0 +1,43 @@
+name: plex-home-lab
+
+x-arr-env: &arr-env
+  PUID: ${MEDIA_UID:?Run bootstrap-guest.sh}
+  PGID: ${MEDIA_GID:?Run bootstrap-guest.sh}
+  TZ: ${TZ:-America/New_York}
+
+services:
+  plex:
+    image: plexinc/pms-docker:latest
+    hostname: plex-media-01
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-America/New_York}
+      PLEX_UID: ${MEDIA_UID:?Run bootstrap-guest.sh}
+      PLEX_GID: ${MEDIA_GID:?Run bootstrap-guest.sh}
+      PLEX_CLAIM: ${PLEX_CLAIM:-}
+    ports:
+      - "127.0.0.1:32400:32400/tcp"
+    volumes:
+      - ./appdata/plex:/config
+      - ./transcode:/transcode
+      - ${MEDIA_ROOT:?Run bootstrap-guest.sh}/library:/data:ro
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    profiles: [organizers]
+    restart: unless-stopped
+    environment: *arr-env
+    ports:
+      - "127.0.0.1:7878:7878/tcp"
+    volumes:
+      - ./appdata/radarr:/config
+      - ${MEDIA_ROOT:?Run bootstrap-guest.sh}/library/movies:/movies
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    profiles: [organizers]
+    restart: unless-stopped
+    environment: *arr-env
+    ports:
+      - "127.0.0.1:8989:8989/tcp"
+    volumes:
+      - ./appdata/sonarr:/config
+      - ${MEDIA_ROOT:?Run bootstrap-guest.sh}/library/tv:/tv
