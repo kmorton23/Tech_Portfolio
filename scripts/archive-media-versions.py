@@ -13,6 +13,15 @@ PROJECTS = {
     "Doom-Watchlist": ("VERSION", "doom-watchlist.user.js"),
 }
 
+MATRIX_V022_FILES = (
+    "VERSION",
+    "Deploy-MortonMovieMatrix.ps1", "Configure-MatrixGuest.ps1",
+    "Import-MatrixOVA.ps1", "New-MatrixInstallerISO.ps1",
+    "Enable-MatrixLocalAccess.ps1", "guest/compose.yaml",
+    "guest/bootstrap-guest.sh", "guest/install-stack.sh",
+    "guest/configure-local-access.sh",
+)
+
 def snapshot(root, name):
     project = root / name
     version_file = project / "VERSION"
@@ -23,7 +32,10 @@ def snapshot(root, name):
     if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version, re.ASCII):
         raise ValueError(f"{name}: VERSION must be MAJOR.MINOR.PATCH")
     contents = {}
-    for rel in PROJECTS[name]:
+    paths = PROJECTS[name]
+    if name == "Morton-Movie-Matrix-Plex" and tuple(map(int, version.split("."))) >= (0, 2, 2):
+        paths = MATRIX_V022_FILES
+    for rel in paths:
         source = project / rel
         if source.is_symlink() or not source.is_file():
             raise ValueError(f"{name}: missing or unsafe source: {rel}")
