@@ -21,3 +21,12 @@ This entry documents the project. The website source code is maintained separate
 - [Doom Watchlist](Doom-Watchlist/README.md): 34-title viewing order and queue diagram. [Install or update](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js).
 - [Morton Movie Matrix (Plex)](Morton-Movie-Matrix-Plex/README.md): private media-server lab and VirtualBox deployment kit. [Architecture](Morton-Movie-Matrix-Plex/architecture.md)
 - [Versioning for both projects](docs/media-versioning.md)
+
+### Network security and remote access
+
+- [Zero Trust Network Access Architecture](Zero-Trust-Network-Access/README.md): identity-based access, least privilege, segmentation, and planned validation. Architecture/development in progress.
+- [Tailscale Secure Remote Access for Proxmox Lab](Tailscale-Proxmox-Remote-Access/README.md): subnet-router and management-access implementation plan; deployment validation pending.
+
+### Professional profiles
+
+[LinkedIn: Kyle Morton](https://www.linkedin.com/in/kylekmorton/) | [GitHub: kmorton23](https://github.com/kmorton23)
