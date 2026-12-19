@@ -1,6 +1,14 @@
 # Doom Watchlist changelog
 
-**Current published version: 1.5.3.** Versions 1.0.0–1.4.0 are a retrospective from the original script headers and development notes, not backdated GitHub releases. GitHub source snapshots are linked where available.
+**Current published version: 1.5.4.** Versions 1.0.0–1.4.0 are a retrospective from the original script headers and development notes, not backdated GitHub releases. GitHub source snapshots are linked where available.
+
+## 1.5.4 · 2026-12-19 · Restore Iron Man and Ten Rings connections
+
+- Added Thor: The Dark World (2013) immediately before Thor: Ragnarok, as part of the expanded 39-entry queue.
+- Added Iron Man (2008), Iron Man 2 (2010), Iron Man 3 (2013), and the Marvel One-Shot All Hail the King (2014), in that order before Black Panther. The short is matched manually to avoid substituting an unrelated title.
+- Kept all existing title IDs, storage keys, saved links, watched marks, and active-title tracking intact. New titles use IDs 35–39 while visible numbers follow viewing position.
+- Updated picker and status numbering to match the revised order.
+- [Archived source and checksum](releases/v1.5.4/)
 
 ## 1.5.3 · 2026-12-12 · Version alignment
 

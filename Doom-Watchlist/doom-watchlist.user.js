@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Kyle's Doom Watchlist
 // @namespace    kyle-doom-watchlist
-// @version      1.5.3
-// @description  34-entry Doom watchlist with movies and TV
+// @version      1.5.4
+// @description  39-entry Doom watchlist with movies and TV
 // @match        https://yesmovies.ag/*
 // @match        https://ww2.yesmovies.ag/*
 // @match        https://www2.yesmovies.ag/*
@@ -45,13 +45,18 @@
   const atPrime = dedicatedPrime || (amazon && (primeSearchPage || /^\/gp\/video\//i.test(location.pathname)));
   if ((amazon && !atPrime) || (dedicatedPrime && /\/(?:ap|account|signin|checkout|payment)(?:\/|$)/i.test(location.pathname))) return;
 
-  // Complete original order. TV entries and special editions are matched manually.
+  // Viewing order is array position; IDs are stable storage keys, never renumber them.
+  // TV entries and special editions are matched manually.
   const movies = [
     [1,'X-Men',2000], [2,'X2: X-Men United',2003,['X2','X-Men 2']],
     [3,'X-Men: The Last Stand',2006], [4,'X-Men: First Class',2011],
     [5,'X-Men: Days of Future Past',2014],
     [6,'Fantastic Four',2005], [7,'Fantastic Four: Rise of the Silver Surfer',2007],
-    [8,'Fantastic Four',2015], [9,'Black Panther',2018], [10,'Thor: Ragnarok',2017],
+    [8,'Fantastic Four',2015],
+    [36,'Iron Man',2008], [37,'Iron Man 2',2010], [38,'Iron Man 3',2013],
+    [39,'All Hail the King',2014,['Marvel One-Shot: All Hail the King'],true],
+    [9,'Black Panther',2018],
+    [35,'Thor: The Dark World',2013], [10,'Thor: Ragnarok',2017],
     [11,'Avengers: Infinity War',2018], [12,'Ant-Man and the Wasp',2018],
     [13,'Avengers: Endgame',2019], [14,'Endgame Encore',0,[],true],
     [15,'Loki — Season 1',0,[],true,1],
@@ -331,7 +336,7 @@
   const rows = add('div',watchPicker);
   rows.className = 'movie-rows';
   let selectedIndex = 0;
-  const labelFor = ([id,title,year,, ,season]) => id+'. '+title+(year ? ' ('+year+')' : '')+(season ? ' [TV]' : '');
+  const labelFor = ([,title,year,, ,season],i) => (i+1)+'. '+title+(year ? ' ('+year+')' : '')+(season ? ' [TV]' : '');
   const picker = {
     get value() { return String(selectedIndex); },
     set value(raw) {
@@ -342,7 +347,7 @@
     }
   };
   const movieButtons = movies.map((movie,i) => {
-    const button = add('button',rows,labelFor(movie));
+    const button = add('button',rows,labelFor(movie,i));
     button.type = 'button';
     button.addEventListener('click', () => {
       picker.value = i;
@@ -356,7 +361,7 @@
     movies.forEach((movie,i) => {
       const linked = isSeries(i) ? seriesLinks(all[movie[0]],i).length > 0 : Boolean(providerLink(all[movie[0]]));
       const button = movieButtons[i];
-      const label = labelFor(movie)+(linked ? ' · Linked' : ' · No link');
+      const label = labelFor(movie,i)+(linked ? ' · Linked' : ' · No link');
       button.textContent = label;
       button.className = linked ? 'linked' : 'missing';
       button.setAttribute('aria-pressed',String(i === selectedIndex));
@@ -596,7 +601,7 @@
         return;
       }
     }
-    say(manual ? 'Special edition #'+id+': open the exact YesMovies page and choose Save link.' :
+    say(manual ? 'Special edition #'+(i+1)+': open the exact YesMovies page and choose Save link.' :
       'No unique YesMovies match for '+title+(year ? ' ('+year+')' : '')+'. If you find the page, use Save link.');
   }
   async function go(i, preferPrime=false, preferHydra=false) {
@@ -627,13 +632,13 @@
         save(movies[i][0],{primeUrl:exact[0]});
         return location.assign(exact[0]);
       }
-      say('Pick the correct Prime result for #'+movies[i][0]+', then use Save link. No purchase is automatic.');
+      say('Pick the correct Prime result for #'+(i+1)+', then use Save link. No purchase is automatic.');
       return;
     }
     if (!u) {
       // Never substitute a theatrical cut for an extra/encore edition.
       if (movies[i][4]) {
-        say('Special edition #'+movies[i][0]+': open the exact version and choose Save link.');
+        say('Special edition #'+(i+1)+': open the exact version and choose Save link.');
         return;
       }
       if (rightSearch) {
@@ -659,7 +664,7 @@
   });
   btn('Save link', () => {
     const i = Number(picker.value);
-    const raw = prompt((isSeries(i) ? 'Season or episode page' : 'Movie page')+' for #'+movies[i][0]+' '+movies[i][1],location.href);
+    const raw = prompt((isSeries(i) ? 'Season or episode page' : 'Movie page')+' for #'+(i+1)+' '+movies[i][1],location.href);
     if (raw === null) return;
     if (isSeries(i)) {
       const link = tvLink(raw,i);
@@ -671,7 +676,7 @@
     const yes = movieURL(raw), prime = primeURL(raw), free = hydraURL(raw);
     if (!yes && !prime && !free) return say('Use a YesMovies, HydraFlix, or Prime Video movie page.');
     save(movies[i][0], prime ? {primeUrl:prime.href} : free ? {hydraUrl:free.href} : {url:yes.href});
-    say('Saved #'+movies[i][0]+'. Choose Start / Resume to play it.');
+    say('Saved #'+(i+1)+'. Choose Start / Resume to play it.');
   });
   const packBox = add('details',panel);
   packBox.className = 'watch-picker';
@@ -755,10 +760,10 @@
       return;
     }
     if (video.paused) video.play().then(
-      () => say('Playing #'+movies[i][0]+'. Next movie opens when this one ends.'),
+      () => say('Playing #'+(i+1)+'. Next movie opens when this one ends.'),
       () => say('Chrome blocked autoplay. Press Play on the movie player.')
     );
-    else say('Playing #'+movies[i][0]+'. Next movie opens when this one ends.');
+    else say('Playing #'+(i+1)+'. Next movie opens when this one ends.');
   }
   setInterval(probe,1000);
   const resumeDisplay = () => {
@@ -767,7 +772,7 @@
     else if (onMovie(slot())) probe(true);
     else if (hydraQueryMatches(slot())) openHydra(slot());
     else if (hydra) say('HydraFlix fallback for '+movies[slot()][1]+'. Search or open its page and Save link.');
-    else if (atPrime) say('Prime fallback for #'+movies[slot()][0]+'. Open the right title and Save link, or choose Find on Prime.');
+    else if (atPrime) say('Prime fallback for #'+(slot()+1)+'. Open the right title and Save link, or choose Find on Prime.');
   };
   const yesRequest = yesSite && /^#doom-find-yes=(\d+)$/.exec(location.hash);
   const yesIndex = yesRequest ? movies.findIndex(([id]) => id === Number(yesRequest[1])) : -1;
