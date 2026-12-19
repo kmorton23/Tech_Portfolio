@@ -2,7 +2,7 @@
 
 ## [Install or update Doom Watchlist](https://raw.githubusercontent.com/kmorton23/Tech_Portfolio/master/Doom-Watchlist/dist/doom-watchlist.user.js)
 
-**Current release: [v1.5.3](releases/v1.5.3/).** Opens the stable `.user.js` download in Tampermonkey. No ZIP, Git clone, or copy and paste needed. This is a browser-side watch queue for the 34-title Doom viewing order.
+**Current release: [v1.5.4](releases/v1.5.4/).** Opens the stable `.user.js` download in Tampermonkey. No ZIP, Git clone, or copy and paste needed. This is a browser-side watch queue for the 39-title Doom viewing order.
 
 ### First-time setup in Chrome
 
@@ -20,7 +20,7 @@ An ad blocker is separate from the script. The maintainer recommends [Adblock Pl
 The install link saves you from browsing the source or pasting it by hand. Tampermonkey still receives the JavaScript because it runs in the browser, so anyone who installs it can inspect it. Minifying it would make it harder to read, not private. This project keeps the installable code readable.
 
 - The picker tracks which titles have a saved link: green for linked, red for missing.
-- The queue keeps its 34-entry ordering across changes, with progress stored locally by title.
+- The queue has 39 entries, including the Iron Man trilogy, All Hail the King, and Thor: The Dark World immediately before Thor: Ragnarok. Progress and saved links use stable title IDs; displayed numbers follow viewing order.
 - For TV seasons, completion is manual after the entire season. An episode ending does not mark the season complete.
 - The documentation does not include private saved links, credentials, media files, or streams. Only use services and media you are authorized to access.
 
@@ -73,40 +73,45 @@ flowchart TD
   H --> I
 ```
 
-## Original viewing order
-This is a preparation order, not strict in-universe chronology. Special editions are not automatically matched to the theatrical cuts.
+## Viewing order
+This is a preparation order, not strict in-universe chronology. Special editions and All Hail the King are matched manually. All Hail the King connects the Trevor Slattery impersonation in Iron Man 3 to Wenwu's organization in Shang-Chi.
 
 1. X-Men (2000)
-2. X2: X-Men United
-3. X-Men: The Last Stand
-4. X-Men: First Class
-5. X-Men: Days of Future Past
+2. X2: X-Men United (2003)
+3. X-Men: The Last Stand (2006)
+4. X-Men: First Class (2011)
+5. X-Men: Days of Future Past (2014)
 6. Fantastic Four (2005)
-7. Fantastic Four: Rise of the Silver Surfer
+7. Fantastic Four: Rise of the Silver Surfer (2007)
 8. Fantastic Four (2015)
-9. Black Panther
-10. Thor: Ragnarok
-11. Avengers: Infinity War
-12. Ant-Man and the Wasp
-13. Avengers: Endgame
-14. Endgame Encore
-15. Loki, Season 1 (TV)
-16. Loki, Season 2 (TV)
-17. WandaVision (TV)
-18. Doctor Strange in the Multiverse of Madness
-19. Agatha All Along (TV)
-20. VisionQuest (TV)
-21. The Falcon and the Winter Soldier (TV)
-22. Shang-Chi and the Legend of the Ten Rings
-23. Spider-Man: No Way Home
-24. Spider-Man: Brand New Day (credits/bonus edition)
-25. Thor: Love and Thunder
-26. Black Panther: Wakanda Forever
-27. Ant-Man and the Wasp: Quantumania
-28. The Marvels
-29. Deadpool & Wolverine
-30. Captain America: Brave New World
-31. Black Widow
-32. Thunderbolts*
-33. The Fantastic Four: First Steps
-34. Avengers: Doomsday
+9. Iron Man (2008)
+10. Iron Man 2 (2010)
+11. Iron Man 3 (2013)
+12. All Hail the King (2014)
+13. Black Panther (2018)
+14. Thor: The Dark World (2013)
+15. Thor: Ragnarok (2017)
+16. Avengers: Infinity War (2018)
+17. Ant-Man and the Wasp (2018)
+18. Avengers: Endgame (2019)
+19. Endgame Encore
+20. Loki — Season 1 (TV)
+21. Loki — Season 2 (TV)
+22. WandaVision (TV)
+23. Doctor Strange in the Multiverse of Madness (2022)
+24. Agatha All Along (TV)
+25. VisionQuest (TV)
+26. The Falcon and the Winter Soldier (TV)
+27. Shang-Chi and the Legend of the Ten Rings (2021)
+28. Spider-Man: No Way Home (2021)
+29. Spider-Man: Brand New Day (credits/bonus edition)
+30. Thor: Love and Thunder (2022)
+31. Black Panther: Wakanda Forever (2022)
+32. Ant-Man and the Wasp: Quantumania (2023)
+33. The Marvels (2023)
+34. Deadpool & Wolverine (2024)
+35. Captain America: Brave New World (2025)
+36. Black Widow (2021)
+37. Thunderbolts (2025)
+38. The Fantastic Four: First Steps (2025)
+39. Avengers: Doomsday
