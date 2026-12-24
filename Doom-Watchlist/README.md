@@ -115,3 +115,7 @@ This is a preparation order, not strict in-universe chronology. Special editions
 37. Thunderbolts (2025)
 38. The Fantastic Four: First Steps (2025)
 39. Avengers: Doomsday
+
+## Resource usage validation
+
+See [PERFORMANCE.md](PERFORMANCE.md) for v1.5.5 measurements, limitations, and the required before/after checks for future performance changes.

@@ -1,3 +1,10 @@
+## 1.5.5 — Resource usage
+
+- Stop periodic player discovery while the tab is hidden; retain ended-event queue advancement for an already discovered movie.
+- Check visible pages every five seconds instead of every second; reuse connected movie players rather than repeatedly scanning iframe trees.
+- Clean up timers and the panel observer on page exit, and restore them after back/forward cache navigation.
+- Player discovery can take up to five seconds on visible pages. A player created while hidden is discovered when the tab becomes visible.
+
 # Doom Watchlist changelog
 
 **Current published version: 1.5.4.** Versions 1.0.0–1.4.0 are a retrospective from the original script headers and development notes, not backdated GitHub releases. GitHub source snapshots are linked where available.
