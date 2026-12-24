@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kyle's Doom Watchlist
 // @namespace    kyle-doom-watchlist
-// @version      1.5.4
+// @version      1.5.5
 // @description  39-entry Doom watchlist with movies and TV
 // @match        https://yesmovies.ag/*
 // @match        https://ww2.yesmovies.ag/*
@@ -724,12 +724,19 @@
     }
     return list;
   }
+  let activeVideo = null;
+  let activeVideoSlot = -1;
   function probe(userClick=false) {
     const i = slot();
     if (i < 0 || isSeries(i) || !onMovie(i)) return;
     // Don't treat a short trailer, ad, or background clip as a completed film.
-    const video = videos(document).filter(v=>Number.isFinite(v.duration) && v.duration >= 35*60)
-      .sort((a,b)=>b.duration-a.duration)[0];
+    // Reuse the player once found; avoid walking every iframe on every check.
+    if (activeVideoSlot !== i || !activeVideo?.isConnected) activeVideo = null;
+    const video = activeVideo || videos(document).reduce((best,v) =>
+      Number.isFinite(v.duration) && v.duration >= 35*60 &&
+      (!best || v.duration > best.duration) ? v : best, null);
+    activeVideo = video;
+    activeVideoSlot = i;
     if (!video) {
       if (userClick) say(atPrime ?
         'Use Prime’s Watch button, or choose and confirm any rental yourself. If needed, use Finished → Next when you’re done.' :
@@ -765,7 +772,40 @@
     );
     else say('Playing #'+(i+1)+'. Next movie opens when this one ends.');
   }
-  setInterval(probe,1000);
+  // Discovery is a visible-tab fallback. The ended listener still advances an
+  // already-bound movie in a background tab without polling the DOM.
+  let probeTimer = null;
+  let suspended = false;
+  function stopProbeTimer() {
+    if (probeTimer !== null) clearTimeout(probeTimer);
+    probeTimer = null;
+  }
+  function scheduleProbe() {
+    stopProbeTimer();
+    if (suspended || document.hidden) return;
+    probeTimer = setTimeout(() => {
+      probeTimer = null;
+      probe();
+      scheduleProbe();
+    }, 5000);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !suspended) probe();
+    scheduleProbe();
+  });
+  window.addEventListener('pagehide', () => {
+    suspended = true;
+    stopProbeTimer();
+    mountObserver.disconnect();
+  });
+  window.addEventListener('pageshow', () => {
+    suspended = false;
+    mountObserver.observe(document,{childList:true,subtree:true});
+    if (!host.isConnected) reveal();
+    if (!document.hidden) probe();
+    scheduleProbe();
+  });
+  scheduleProbe();
   const resumeDisplay = () => {
     if (slot() < 0) return;
     if (isSeries(slot())) say(movies[slot()][1]+'. '+seriesHint+' Use Save link to keep the correct season page.');
